@@ -71,9 +71,9 @@
     }
     .btn:hover{ transform: translateY(-1px); box-shadow: var(--shadow) }
     .btn:focus-visible{ outline:none; box-shadow: var(--focus) }
-    .btn-primary{ background:var(--primary); border-color:rgba(0,0,0,0); color:#fff }
+    .btn-primary{ background:#8B5CF6; border-color:rgba(0,0,0,0); color:#fff }
     .btn-danger{ background:var(--danger); border-color:transparent; color:#fff }
-    .btn-success{ background:#10B981; border-color:transparent; color:#fff }
+    .btn-success{ background:#F59E0B; border-color:transparent; color:#fff }
     .btn-ghost{ background:transparent }
     .btn.is-loading{ opacity:.8; cursor:progress; transform:none; }
     .btn.small{ padding:8px 12px; font-size:14px; border-radius:10px }
@@ -472,7 +472,7 @@
           </dl>
           <div class="actions">
             <button class="btn btn-primary small" data-action="edit" data-id="${c.id}" aria-label="Edit ${escapeHtml(c.name || 'course')}">Edit</button>
-            <button class="btn btn-danger small" data-action="delete" data-id="${c.id}" aria-label="Remove ${escapeHtml(c.name || 'course')}">Remove</button>
+            <button class="btn-danger" onclick="handleDelete(${c.id})">Remove</button>
           </div>
         `;
         list.appendChild(card);
@@ -566,6 +566,11 @@
       }finally{
         setButtonLoading(btn, false);
       }
+    }
+
+    function handleDelete(id){
+      const course = state.courses.find(c => String(c.id) === String(id));
+      if (course) deleteCourse(course);
     }
 
     // Confirm dialog
