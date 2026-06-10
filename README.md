@@ -30,6 +30,15 @@ npm start
 
 The API will be available at `http://localhost:5005`
 
+## Accessing the dashboard
+
+Open your browser and navigate to:
+```
+http://localhost:5005/courses.html
+```
+
+The dashboard lets you add, edit, and remove courses through a visual interface without using the API directly.
+
 ## API Endpoints
 
 ### 1. Add a Course

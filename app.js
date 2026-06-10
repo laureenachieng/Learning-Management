@@ -10,6 +10,7 @@ const PORT = 5005;
 
 // Middleware to parse JSON request bodies
 app.use(express.json());
+app.use(express.static(__dirname));
 
 // Helper function to load courses from JSON file
 function loadCourses() {
